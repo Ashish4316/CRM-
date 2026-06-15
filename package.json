@@ -1,0 +1,44 @@
+{
+  "name": "@xeno/root",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Xeno AI-Native Mini CRM — production-grade pnpm monorepo",
+  "author": "Xeno Engineering <engineering@xeno.dev>",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "start": "turbo run start",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules .turbo",
+    "db:migrate": "pnpm --filter @xeno/crm-service db:migrate",
+    "db:generate": "pnpm --filter @xeno/crm-service db:generate",
+    "db:studio": "pnpm --filter @xeno/crm-service db:studio",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "seed": "tsx prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^8.4.1",
+    "@types/node": "^20.12.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.2.0",
+    "prisma": "5.22.0",
+    "tsx": "^4.7.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@prisma/client": "5.22.0"
+  }
+}
